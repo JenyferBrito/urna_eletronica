@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Eleitores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📝 Cadastro de Eleitores</h1>
+
+        <form method="POST">
+
+            <div class="grupo">
+                <label>Nome</label>
+                <input type="text" name="nome" required>
+            </div>
+
+            <div class="grupo">
+                <label>CPF</label>
+                <input type="text" name="cpf" required>
+            </div>
+
+            <button type="submit">
+                Salvar
+            </button>
+
+        </form>
+
+        <h2>Lista de Eleitores</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Ações</th>
+            </tr>
+
+            {% for e in eleitores %}
+            <tr>
+                <td>{{ e[0] }}</td>
+                <td>{{ e[1] }}</td>
+                <td>{{ e[2] }}</td>
+                <td>
+                    <a href="/excluir_eleitor/{{ e[0] }}"
+                       class="btn-excluir"
+                       onclick="return confirm('Deseja excluir este eleitor?')">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <a href="/" class="voltar">
+            Voltar
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

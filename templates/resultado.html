@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado da Eleição</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📊 Resultado da Eleição</h1>
+
+        <table>
+
+            <tr>
+                <th>Candidato</th>
+                <th>Número</th>
+                <th>Votos</th>
+            </tr>
+
+            {% for r in resultados %}
+            <tr>
+                <td>{{ r[0] }}</td>
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% if resultados %}
+        <div class="vencedor">
+            🏆 Vencedor: <strong>{{ resultados[0][0] }}</strong>
+            com <strong>{{ resultados[0][2] }}</strong> voto(s)
+        </div>
+        {% endif %}
+
+        <a href="/" class="voltar">
+            Voltar
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

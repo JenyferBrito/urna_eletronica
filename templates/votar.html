@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Urna Eletrônica</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🗳️ Urna Eletrônica</h1>
+
+    <form method="POST">
+
+        <div class="urna">
+
+            <div class="tela">
+
+                <h2>PRESIDENTE</h2>
+
+                <br>
+
+                <label>CPF do Eleitor</label>
+                <input type="text" name="cpf" required>
+
+                <br><br>
+
+                <label>Número do Candidato</label>
+
+                <input
+                    type="text"
+                    id="numero"
+                    name="numero"
+                    readonly
+                    required
+                >
+
+                <br><br>
+
+                <p>
+                    Digite o número do candidato e clique em
+                    CONFIRMA.
+                </p>
+
+                {% if mensagem %}
+                    <h3>{{ mensagem }}</h3>
+                {% endif %}
+
+            </div>
+
+            <div class="teclado">
+
+                <button type="button" onclick="digitar('1')">1</button>
+                <button type="button" onclick="digitar('2')">2</button>
+                <button type="button" onclick="digitar('3')">3</button>
+
+                <button type="button" onclick="digitar('4')">4</button>
+                <button type="button" onclick="digitar('5')">5</button>
+                <button type="button" onclick="digitar('6')">6</button>
+
+                <button type="button" onclick="digitar('7')">7</button>
+                <button type="button" onclick="digitar('8')">8</button>
+                <button type="button" onclick="digitar('9')">9</button>
+
+                <button type="button" onclick="corrigir()">←</button>
+                <button type="button" onclick="digitar('0')">0</button>
+                <button type="button" onclick="limpar()">C</button>
+
+                <button type="submit" class="confirma">
+                    CONFIRMA
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <br>
+
+    <a href="/" class="voltar">Voltar</a>
+
+</div>
+
+<script>
+
+function digitar(numero){
+    document.getElementById("numero").value += numero;
+}
+
+function corrigir(){
+
+    let campo =
+        document.getElementById("numero");
+
+    campo.value =
+        campo.value.slice(0,-1);
+}
+
+function limpar(){
+    document.getElementById("numero").value = "";
+}
+
+</script>
+
+</body>
+</html>

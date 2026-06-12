@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Candidatos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>👤 Cadastro de Candidatos</h1>
+
+        <form method="POST">
+
+            <div class="grupo">
+                <label>Nome</label>
+                <input type="text" name="nome" required>
+            </div>
+
+            <div class="grupo">
+                <label>Número</label>
+                <input type="number" name="numero" required>
+            </div>
+
+            <button type="submit">
+                Salvar
+            </button>
+
+        </form>
+
+        <h2>Lista de Candidatos</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Número</th>
+                <th>Ações</th>
+            </tr>
+
+            {% for c in candidatos %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>
+                    <a href="/excluir_candidato/{{ c[0] }}"
+                       class="btn-excluir"
+                       onclick="return confirm('Deseja excluir este candidato?')">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <a href="/" class="voltar">
+            Voltar
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
